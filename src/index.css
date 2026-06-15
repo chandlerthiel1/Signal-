@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-bg: #060608;
+  --color-bg-deep: #0A0B10;
+  --color-card: #0D1117;
+  --color-text: #F0ECE4;
+  --color-text-secondary: rgba(240, 236, 228, 0.5);
+  --color-text-muted: rgba(240, 236, 228, 0.2);
+  --color-border: rgba(240, 236, 228, 0.08);
+  --color-sand: #C9B99A;
+  --color-sand-glow: rgba(201, 185, 154, 0.12);
+  --color-sand-border: rgba(201, 185, 154, 0.2);
+  --color-lavender: #9B8BB4;
+  --color-teal: #7AB4B4;
+  --color-rose: #C4919A;
+  --color-recovery: rgba(122, 180, 155, 0.9);
+
+  --animate-orb-hue: orb-hue 20s linear infinite;
+  --animate-pulse-core: pulse-core 5s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-spin-slow-reverse: spin-reverse 25s linear infinite;
+  --animate-fade-up: fade-up 0.3s ease forwards;
+}
+
+@keyframes orb-hue {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(180deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes pulse-core {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drift-energy {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, -4px); }
+}
+@keyframes drift-sleep {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, 4px); }
+}
+@keyframes drift-stress {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, 5px); }
+}
+@keyframes drift-focus {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-4px, -5px); }
+}
+@keyframes drift-recovery {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, 3px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px currentColor); }
+  50% { filter: drop-shadow(0 0 8px currentColor); }
+}
+
+@keyframes still-reading {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-weight: 200;
+}
+
+/* hide scrollbars for horizontally scrollable chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.drift-energy { animation: drift-energy 7s ease-in-out infinite; }
+.drift-sleep { animation: drift-sleep 8.5s ease-in-out infinite; }
+.drift-stress { animation: drift-stress 6.5s ease-in-out infinite; }
+.drift-focus { animation: drift-focus 9s ease-in-out infinite; }
+.drift-recovery { animation: drift-recovery 7.5s ease-in-out infinite; }
+
+.glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
+.still-reading { animation: still-reading 4s ease-in-out infinite; }
